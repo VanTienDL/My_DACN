@@ -25,7 +25,7 @@ exports.login = async ({ email, password }) => {
   const isMatch = await comparePassword(password, user.password);
   if (!isMatch) throw new Error("Wrong password");
 
-  const payload = { userId: user._id, email: user.email };
+  const payload = { id: user._id, email: user.email };
   const accessToken = signAccessToken(payload);
   const refreshToken = signRefreshToken(payload);
 

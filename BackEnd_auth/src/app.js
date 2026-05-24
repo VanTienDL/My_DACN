@@ -28,7 +28,7 @@ const MONGO_URI = process.env.URI;
 
 async function connectDB() {
   await mongoose.connect(MONGO_URI);
-  console.log("MongoDB connected");
+  console.log("🔌 MongoDB connected");
 }
 
 // ================== SEED DATA ==================
@@ -36,7 +36,7 @@ async function seedData() {
   const count = await countUsers();
 
   if (count === 0) {
-    console.log("Seeding auth.json...");
+    console.log("🌰 Seeding auth.json...");
 
     const filePath = path.join(__dirname, "../auth.json");
     const raw = fs.readFileSync(filePath);
@@ -52,9 +52,9 @@ async function seedData() {
 
     await insertManyUsers(hashedUsers);
 
-    console.log("Seed completed!");
+    console.log("🌰 Seed completed!");
   } else {
-    console.log("Data already exists, skip seed.");
+    console.log("🌱 Data already exists, skip seed.");
   }
 }
 
